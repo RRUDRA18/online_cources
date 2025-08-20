@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnHub - Online Courses</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(120deg, #f0f4ff, #e6f0ff);
+      color: #333;
+    }
+
+    header {
+      background: #2d4bff;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+    }
+
+    nav {
+      background: #1f3bcc;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1556761175-4b46a572b786?fit=crop&w=1600&q=80') no-repeat center center/cover;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      max-width: 800px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h2.section-title {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1f3bcc;
+    }
+
+    .courses {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .course {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .course img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .course h3 {
+      padding: 10px;
+      font-size: 1.2rem;
+      color: #2d4bff;
+    }
+
+    .course p {
+      padding: 0 10px 10px;
+      font-size: 0.9rem;
+    }
+
+    .course button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: #2d4bff;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .course button:hover {
+      background: #1f3bcc;
+      transform: translateY(-2px);
+    }
+
+    .instructors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .instructor {
+      background: white;
+      border-radius: 8px;
+      text-align: center;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .instructor img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    form label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    form input, form select, form button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      background: #2d4bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 15px;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    form button:hover {
+      background: #1f3bcc;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: #1f3bcc;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 30px;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .testimonial {
+      display: none;
+      text-align: center;
+    }
+
+    .testimonial.active {
+      display: block;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin: 10px 0;
+    }
+
+    .testimonial .author {
+      font-weight: bold;
+    }
+
+    /* FAQ Section */
+    .faq {
+      margin-top: 20px;
+    }
+
+    .faq-item {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 10px 0;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .faq-item:hover {
+      background: #e6f0ff;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LearnHub</h1>
+    <p>Upgrade Your Skills with Top Online Courses</p>
+  </header>
+
+  <nav>
+    <a href="#courses">Courses</a>
+    <a href="#instructors">Instructors</a>
+    <a href="#enroll">Enroll</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <section class="hero">
+    <h2>Learn from the best instructors anywhere, anytime!</h2>
+  </section>
+
+  <div class="container" id="courses">
+    <h2 class="section-title">Our Courses</h2>
+    <div class="courses">
+      <div class="course">
+        <img src="https://img.youtube.com/vi/kMT54MPz9oE/maxresdefault.jpg" alt="Course 1">
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS, JavaScript, and more to build modern websites.</p>
+        <button>Enroll Now</button>
+      </div>
+      <div class="course">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?fit=crop&w=800&q=80" alt="Course 2">
+        <h3>Data Science</h3>
+        <p>Master Python, machine learning, and data analysis tools.</p>
+        <button>Enroll Now</button>
+      </div>
+      <div class="course">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?fit=crop&w=800&q=80" alt="Course 3">
+        <h3>Graphic Design</h3>
+        <p>Explore creative tools like Photoshop, Illustrator, and Figma.</p>
+        <button>Enroll Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="instructors">
+    <h2 class="section-title">Our Instructors</h2>
+    <div class="instructors">
+      <div class="instructor">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Instructor 1">
+        <h4>John Doe</h4>
+        <p>Web Development Expert</p>
+      </div>
+      <div class="instructor">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Instructor 2">
+        <h4>Jane Smith</h4>
+        <p>Data Science Specialist</p>
+      </div>
+      <div class="instructor">
+        <img src="https://randomuser.me/api/portraits/men/55.jpg" alt="Instructor 3">
+        <h4>Mark Lee</h4>
+        <p>Creative Designer</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="enroll">
+    <h2 class="section-title">Enroll Now</h2>
+    <form>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="Enter your full name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="course">Select Course</label>
+      <select id="course">
+        <option value="web">Web Development</option>
+        <option value="data">Data Science</option>
+        <option value="design">Graphic Design</option>
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <div class="container" id="testimonials">
+    <h2 class="section-title">Testimonials</h2>
+    <div class="testimonials">
+      <div class="testimonial active">
+        <p>"This platform has changed my life! The courses are top-notch."</p>
+        <div class="author">- Alex Brown</div>
+      </div>
+      <div class="testimonial">
+        <p>"I learned so much in such a short time. Highly recommend!"</p>
+        <div class="author">- Sarah Wilson</div>
+      </div>
+      <div class="testimonial">
+        <p>"The instructors are very knowledgeable and helpful."</p>
+        <div class="author">- Michael Green</div>
+      </div>
+      <button onclick="nextTestimonial()">Next</button>
+    </div>
+  </div>
+
+  <div class="container" id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq">
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <h3>What is the duration of the courses?</h3>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <h3>Are there any prerequisites for the courses?</h3>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <h3>How can I contact support?</h3>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 LearnHub. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.course button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.scrollTo({ top: document.getElementById('enroll').offsetTop, behavior: 'smooth' });
+      });
+    });
+
+    document.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Thank you for enrolling! We will contact you soon.');
+    });
+
+    let currentTestimonial = 0;
+    function nextTestimonial() {
+      const testimonials = document.querySelectorAll('.testimonial');
+      testimonials[currentTestimonial].classList.remove('active');
+      currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+      testimonials[currentTestimonial].classList.add('active');
+    }
+
+    function toggleFAQ(item) {
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(faq => {
+        if (faq !== item) {
+          faq.classList.remove('active');
+        }
+      });
+      item.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
